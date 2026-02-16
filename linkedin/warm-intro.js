@@ -259,16 +259,34 @@
   var waitStart = Date.now();
   var lastCount = 0;
   var stableChecks = 0;
+  var scanMaxMs = 30000;
+  var scrollChecks = 0;
+  var noGrowthChecks = 0;
+  var maxScrollChecks = 40;
   var pollInterval = setInterval(function () {
     ensureToast();
     var scraped = scrapeSearchResults();
-    if (scraped.length > 0 && scraped.length === lastCount) {
+    var prevCount = lastCount;
+    if (scraped.length > 0 && scraped.length === prevCount) {
       stableChecks++;
     } else {
       stableChecks = 0;
     }
+    if (scraped.length > prevCount) {
+      noGrowthChecks = 0;
+    }
     lastCount = scraped.length;
-    if ((scraped.length > 0 && stableChecks >= 2) || Date.now() - waitStart > 10000) {
+
+    toast.textContent = "Scanning mutual connections... " + scraped.length + " found";
+    setPopupStatus("Scanning mutual connections... " + scraped.length + " found");
+
+    attemptLoadMoreResults(scraped.length, prevCount);
+
+    var timedOut = Date.now() - waitStart > scanMaxMs;
+    var stabilized = scraped.length > 0 && stableChecks >= 6 && noGrowthChecks >= 4;
+    var exhaustedScrollChecks = scrollChecks >= maxScrollChecks && stableChecks >= 4;
+
+    if (stabilized || exhaustedScrollChecks || timedOut) {
       clearInterval(pollInterval);
       data.mutuals = scraped;
       toast.textContent = "Found " + scraped.length + " mutuals. Fetching emails...";
@@ -277,10 +295,35 @@
     }
   }, 500);
 
+  function attemptLoadMoreResults(currentCount, previousCount) {
+    scrollChecks++;
+
+    var clickedMore = false;
+    var moreBtns = document.querySelectorAll("button, a");
+    for (var i = 0; i < moreBtns.length && i < 300; i++) {
+      var bt = (moreBtns[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!bt) continue;
+      if (bt.indexOf("show more") !== -1 || bt.indexOf("see more") !== -1 || bt.indexOf("more results") !== -1) {
+        try { moreBtns[i].click(); clickedMore = true; break; } catch (e) {}
+      }
+    }
+
+    var scroller = document.scrollingElement || document.documentElement || document.body;
+    var before = scroller ? scroller.scrollTop : 0;
+    var maxTop = scroller ? scroller.scrollHeight : document.body.scrollHeight;
+    try { window.scrollTo(0, maxTop); } catch (e2) {}
+    var after = scroller ? scroller.scrollTop : before;
+
+    if (!clickedMore && currentCount === previousCount && after === before) {
+      noGrowthChecks++;
+    }
+  }
+
   function scrapeSearchResults() {
     var results = [];
+    var seen = {};
     var links = document.querySelectorAll("a[href*=\"/in/\"]");
-    for (var s = 0; s < links.length && results.length < 100; s++) {
+    for (var s = 0; s < links.length && results.length < 500; s++) {
       var raw = links[s].textContent.trim();
       if (raw.length < 3 || raw.length > 60) continue;
       if (!/^[A-Z]/.test(raw)) continue;
@@ -291,9 +334,10 @@
       if (!hrefMatch) continue;
       var name = raw.indexOf(",") !== -1 ? raw.split(",")[0].trim() : raw;
       if (name.length < 3) continue;
-      var isDup = false;
-      for (var d = 0; d < results.length; d++) { if (results[d].name === name) { isDup = true; break; } }
-      if (!isDup) { results.push({ name: name, publicId: hrefMatch[1], email: "" }); }
+      var key = hrefMatch[1] || name;
+      if (seen[key]) continue;
+      seen[key] = true;
+      results.push({ name: name, publicId: hrefMatch[1], email: "" });
     }
     return results;
   }

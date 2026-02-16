@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Warm Intro (Dev)",
+  "description": "Run Warm Intro on the current LinkedIn tab.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Warm Intro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*"
+  ]
+}
