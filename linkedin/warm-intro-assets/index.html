@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm Intro</title>
+<style>
+body{margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;box-sizing:border-box}
+*{box-sizing:border-box}
+.wi-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #f0f0f0}
+.wi-title{font-size:18px;font-weight:700;color:#111}
+.wi-label{font-size:12px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.wi-input,.wi-textarea{width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;margin-bottom:14px;font-family:inherit;transition:border-color .2s}
+.wi-input:focus,.wi-textarea:focus{outline:none;border-color:#0a66c2}
+.wi-textarea{resize:vertical;min-height:60px}
+.wi-btn{padding:10px 20px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;width:100%}
+.wi-btn-primary{background:#0a66c2;color:#fff}
+.wi-btn-primary:hover{background:#004182}
+.wi-btn-primary:disabled{background:#ccc;cursor:not-allowed}
+.wi-btn-gmail{background:#1a73e8;color:#fff;margin-top:8px;text-decoration:none;display:inline-block;text-align:center}
+.wi-btn-gmail:hover{background:#1557b0}
+.wi-btn-copy{background:#f0f0f0;color:#333;margin-top:6px;font-size:13px;padding:8px 16px}
+.wi-btn-copy:hover{background:#e0e0e0}
+.wi-email-block{background:#f8f9fa;border:1px solid #e8e8e8;border-radius:8px;padding:16px;margin-bottom:16px}
+.wi-email-label{font-size:11px;font-weight:700;color:#0a66c2;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.wi-email-subject{font-size:14px;font-weight:600;color:#111;margin-bottom:6px}
+.wi-email-body{font-size:13px;color:#333;line-height:1.5;white-space:pre-wrap}
+.wi-status{text-align:center;padding:20px;color:#666;font-size:14px}
+.wi-spinner{display:inline-block;width:20px;height:20px;border:2px solid #ddd;border-top:2px solid #0a66c2;border-radius:50%;animation:wi-spin .8s linear infinite;margin-right:8px;vertical-align:middle}
+@keyframes wi-spin{to{transform:rotate(360deg)}}
+.wi-section{margin-bottom:16px}
+.wi-scraped{background:#f0f7ff;border-radius:8px;padding:12px;margin-bottom:16px}
+.wi-scraped-name{font-weight:700;font-size:16px;color:#111}
+.wi-scraped-detail{font-size:13px;color:#555;margin-top:2px}
+.wi-settings-link{font-size:12px;color:#0a66c2;cursor:pointer;text-decoration:underline;margin-top:8px;display:inline-block}
+.wi-ac-wrap{position:relative;margin-bottom:14px}
+.wi-ac-wrap .wi-input{margin-bottom:0}
+.wi-ac-list{position:absolute;top:100%;left:0;right:0;max-height:180px;overflow-y:auto;background:#fff;border:1.5px solid #0a66c2;border-top:none;border-radius:0 0 8px 8px;z-index:10;display:none}
+.wi-ac-item{padding:8px 12px;font-size:14px;cursor:pointer}
+.wi-ac-item:hover,.wi-ac-item.wi-ac-active{background:#f0f7ff;color:#0a66c2}
+.wi-badge{display:inline-block;font-size:12px;background:#e8f4fd;color:#0a66c2;padding:3px 10px;border-radius:12px;margin-bottom:8px;font-weight:600}
+.wi-hint{font-size:11px;color:#888;margin-top:2px;margin-bottom:14px}
+.wi-note{font-size:12px;color:#4a4a4a;background:#f7f9fb;border:1px solid #e7edf3;border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.wi-picker{border:1px solid #e8e8e8;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.wi-picker-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fafafa;border-bottom:1px solid #ececec}
+.wi-picker-title{font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.4px}
+.wi-picker-toggle{border:none;background:transparent;color:#0a66c2;font-size:12px;font-weight:600;cursor:pointer;padding:2px 0}
+.wi-picker-list{max-height:220px;overflow-y:auto}
+.wi-picker-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-top:1px solid #f0f0f0}
+.wi-picker-item:first-child{border-top:none}
+.wi-picker-item-active{background:#f0f7ff}
+.wi-picker-main{min-width:0;display:flex;flex-direction:column}
+.wi-picker-name{font-size:13px;font-weight:600;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wi-picker-meta{font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wi-picker-use{border:none;background:#0a66c2;color:#fff;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
+.wi-picker-empty{padding:10px;font-size:12px;color:#777}
+.wi-picker-item-selected{background:#f8fbff}
+.wi-selected{border:1px solid #e8e8e8;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.wi-selected-head{padding:8px 10px;background:#fafafa;border-bottom:1px solid #ececec;font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.4px}
+.wi-selected-list{max-height:170px;overflow-y:auto}
+.wi-selected-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-top:1px solid #f0f0f0}
+.wi-selected-item:first-child{border-top:none}
+.wi-selected-item-active{background:#f0f7ff}
+.wi-selected-actions{display:flex;gap:6px;flex-shrink:0}
+.wi-mini-btn{border:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.wi-mini-btn-use{background:#0a66c2;color:#fff}
+.wi-mini-btn-remove{background:#efefef;color:#444}
+.wi-target-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #ececec}
+.wi-target-row:first-child{border-top:none}
+.wi-target-meta{font-size:12px;color:#666}
+.wi-target-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.wi-target-noemail{font-size:11px;color:#999}
+.wi-batch-open{margin-top:10px}
+.wi-help-btn{border:none;background:#eef5fc;color:#0a66c2;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.wi-help-btn:hover{background:#e2eefb}
+.wi-help-panel{display:none;background:#fff;border:1px solid #dfe9f5;border-radius:12px;padding:14px;margin-bottom:16px}
+.wi-help-panel-open{display:block}
+.wi-help-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.wi-help-title{font-size:15px;font-weight:700;color:#133455}
+.wi-help-close{border:none;background:#f1f1f1;color:#444;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer}
+.wi-help-copy{font-size:13px;color:#444;line-height:1.5;margin:8px 0}
+.wi-help-list{margin:8px 0 0 18px;padding:0}
+.wi-help-list li{font-size:13px;color:#333;line-height:1.7;margin:2px 0}
+.wi-help-box{background:#f8fbff;border:1px solid #e1ebf5;border-radius:10px;padding:10px;margin-top:10px}
+.wi-help-box strong{display:block;font-size:12px;color:#0a66c2;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.wi-help-box p{margin:4px 0;font-size:12px;color:#444;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wi-header">
+  <span class="wi-title">&#x1F91D; Warm Intro</span>
+  <button id="wi-help-toggle" class="wi-help-btn" type="button">Help</button>
+</div>
+<div id="wi-help-panel" class="wi-help-panel" aria-hidden="true">
+  <div class="wi-help-head">
+    <div class="wi-help-title">First-Time Walkthrough</div>
+    <button id="wi-help-close" class="wi-help-close" type="button">Close</button>
+  </div>
+  <p class="wi-help-copy">New here? Follow these steps once and you are set:</p>
+  <ol class="wi-help-list">
+    <li>Open LinkedIn and go to the person you want to reach.</li>
+    <li>Click your <strong>Warm Intro</strong> bookmark.</li>
+    <li>Wait for mutuals and email count to finish loading.</li>
+    <li>Click <strong>Add</strong> on 2-5 strong connectors.</li>
+    <li>Click <strong>Generate</strong> once.</li>
+    <li>Click <strong>Open Gmail for All with Email</strong>.</li>
+    <li>Review each draft quickly and send.</li>
+  </ol>
+  <div class="wi-help-box">
+    <strong>What You Should See</strong>
+    <p>1. A badge like "14 mutuals found - 10 emails".</p>
+    <p>2. A Selected Connectors list.</p>
+    <p>3. One-click Gmail drafts for everyone with email.</p>
+  </div>
+  <div class="wi-help-box">
+    <strong>If Something Looks Wrong</strong>
+    <p>1. No popup: allow popups for linkedin.com.</p>
+    <p>2. Bookmark not working: re-drag a fresh Warm Intro bookmark.</p>
+    <p>3. Missing emails: some users do not share email in Contact Info.</p>
+  </div>
+</div>
+<div id="wi-content"></div>
+<script>
+(function() {
+  var API_URL = "https://warm-intro.jeremyhuynh42.workers.dev";
+  var STORAGE_KEY = "warmIntroProfile";
+  var content = document.getElementById("wi-content");
+  var helpPanel = document.getElementById("wi-help-panel");
+  var helpToggleBtn = document.getElementById("wi-help-toggle");
+  var helpCloseBtn = document.getElementById("wi-help-close");
+  var target = null;
+
+  function setHelpOpen(isOpen) {
+    if (!helpPanel) return;
+    helpPanel.className = "wi-help-panel" + (isOpen ? " wi-help-panel-open" : "");
+    helpPanel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+  }
+
+  if (helpToggleBtn) {
+    helpToggleBtn.onclick = function() {
+      var isOpen = helpPanel && helpPanel.className.indexOf("wi-help-panel-open") !== -1;
+      setHelpOpen(!isOpen);
+    };
+  }
+  if (helpCloseBtn) {
+    helpCloseBtn.onclick = function() { setHelpOpen(false); };
+  }
+
+  function readTargetFromWindow() {
+    var rawHash = window.location.hash ? window.location.hash.slice(1) : "";
+    if (rawHash) {
+      try { return JSON.parse(decodeURIComponent(rawHash)); } catch (e) {}
+    }
+    var wn = window.name || "";
+    if (wn.indexOf("warmIntroPayload:") === 0) {
+      try { return JSON.parse(decodeURIComponent(wn.slice("warmIntroPayload:".length))); } catch (e2) {}
+    }
+    return null;
+  }
+
+  function countMutuals(obj) {
+    return obj && obj.mutuals ? obj.mutuals.length : 0;
+  }
+
+  function countEmails(obj) {
+    if (!obj || !obj.mutuals) return 0;
+    var count = 0;
+    for (var i = 0; i < obj.mutuals.length; i++) {
+      if (obj.mutuals[i] && obj.mutuals[i].email) count++;
+    }
+    return count;
+  }
+
+  function shouldRefreshTarget(nextTarget) {
+    if (!target) return true;
+    if (!nextTarget) return false;
+    if ((nextTarget.scanStatus || "") !== (target.scanStatus || "")) return true;
+    if (countMutuals(nextTarget) !== countMutuals(target)) return true;
+    if (countEmails(nextTarget) !== countEmails(target)) return true;
+    return false;
+  }
+
+  function applyIncomingTarget(nextTarget) {
+    if (!nextTarget) return;
+    var changed = shouldRefreshTarget(nextTarget);
+    target = nextTarget;
+    if (!changed) return;
+    var user = getUserProfile();
+    if (user) {
+      showMainScreen(user);
+    }
+  }
+
+  target = readTargetFromWindow();
+  if (!target) {
+    content.textContent = "Error: No profile data received. Click the bookmarklet from a LinkedIn profile page.";
+    return;
+  }
+
+  window.addEventListener("message", function(event) {
+    var payload = null;
+    if (event && event.data) {
+      if (typeof event.data === "string") {
+        payload = event.data;
+      } else if (event.data.type === "warmIntroUpdate" && typeof event.data.payload === "string") {
+        payload = event.data.payload;
+      }
+    }
+    if (!payload) return;
+    try {
+      applyIncomingTarget(JSON.parse(payload));
+    } catch (e) {}
+  });
+
+  var incomingPollCount = 0;
+  var incomingPoll = setInterval(function() {
+    incomingPollCount++;
+    var next = readTargetFromWindow();
+    if (next) applyIncomingTarget(next);
+    if (incomingPollCount >= 120) clearInterval(incomingPoll);
+  }, 1000);
+
+  function getUserProfile() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) { return null; }
+  }
+  function saveUserProfile(profile) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  }
+  function buildGmailUrl(to, subject, bodyText) {
+    var params = new URLSearchParams({ to: to || "", su: subject, body: bodyText });
+    return "https://mail.google.com/mail/?view=cm&" + params.toString();
+  }
+
+  function showSetup(onComplete) {
+    var existing = getUserProfile();
+    content.textContent = "";
+    var section = document.createElement("div");
+    section.className = "wi-section";
+    var intro = document.createElement("p");
+    intro.style.cssText = "font-size:14px;color:#333;margin-bottom:16px";
+    intro.textContent = "First time setup \u2014 takes 30 seconds. Saved locally in your browser.";
+    section.appendChild(intro);
+
+    function addField(labelText, type, id, placeholder, value) {
+      var lbl = document.createElement("div"); lbl.className = "wi-label"; lbl.textContent = labelText; section.appendChild(lbl);
+      var el = document.createElement(type === "textarea" ? "textarea" : "input");
+      el.className = type === "textarea" ? "wi-textarea" : "wi-input";
+      el.id = id; el.placeholder = placeholder;
+      if (type === "textarea") { el.rows = 2; } el.value = value || "";
+      section.appendChild(el);
+    }
+    addField("Your Name", "input", "wi-user-name", "Jane Smith", existing ? existing.name : "");
+    addField("Your Bio (1-2 sentences)", "textarea", "wi-user-bio", "Consulting pharmacist building AI tools for healthcare admin", existing ? existing.bio : "");
+    addField("Default Goal for Intros", "textarea", "wi-user-goal", "Exploring partnerships in healthcare AI / Looking for pilot customers for my PA automation tool", existing ? existing.goal : "");
+
+    var saveBtn = document.createElement("button");
+    saveBtn.className = "wi-btn wi-btn-primary";
+    saveBtn.textContent = "Save & Continue";
+    saveBtn.onclick = function() {
+      var name = document.getElementById("wi-user-name").value.trim();
+      var bio = document.getElementById("wi-user-bio").value.trim();
+      var goal = document.getElementById("wi-user-goal").value.trim();
+      if (!name || !bio) { alert("Please fill in at least your name and bio."); return; }
+      var latest = readTargetFromWindow();
+      if (latest) target = latest;
+      saveUserProfile({ name: name, bio: bio, goal: goal });
+      onComplete({ name: name, bio: bio, goal: goal });
+    };
+    section.appendChild(saveBtn);
+    content.appendChild(section);
+  }
+
+  function showMainScreen(user) {
+    content.textContent = "";
+    var rawMutuals = target.mutuals || [];
+    /* Normalize: support both old format (strings) and new format (objects) */
+    var mutuals = [];
+    for (var mi = 0; mi < rawMutuals.length; mi++) {
+      if (typeof rawMutuals[mi] === "string") { mutuals.push({ name: rawMutuals[mi], email: "", publicId: "" }); }
+      else { mutuals.push(rawMutuals[mi]); }
+    }
+    var emailCount = 0;
+    for (var ei = 0; ei < mutuals.length; ei++) { if (mutuals[ei].email) emailCount++; }
+    var rankedMutuals = mutuals.slice();
+    rankedMutuals.sort(function(a, b) {
+      var aHasEmail = a && a.email ? 1 : 0;
+      var bHasEmail = b && b.email ? 1 : 0;
+      if (bHasEmail !== aHasEmail) return bHasEmail - aHasEmail;
+      var aName = (a && a.name ? a.name : "").toLowerCase();
+      var bName = (b && b.name ? b.name : "").toLowerCase();
+      if (aName < bName) return -1;
+      if (aName > bName) return 1;
+      return 0;
+    });
+
+    var scraped = document.createElement("div"); scraped.className = "wi-scraped";
+    var sName = document.createElement("div"); sName.className = "wi-scraped-name"; sName.textContent = target.name || "Unknown"; scraped.appendChild(sName);
+    var sTitle = document.createElement("div"); sTitle.className = "wi-scraped-detail"; sTitle.textContent = target.title || ""; scraped.appendChild(sTitle);
+    if (target.company) { var sCo = document.createElement("div"); sCo.className = "wi-scraped-detail"; sCo.textContent = "\u{1F3E2} " + target.company; scraped.appendChild(sCo); }
+    if (target.scanStatus === "loading") {
+      var scanNote = document.createElement("div");
+      scanNote.className = "wi-note";
+      scanNote.style.marginTop = "8px";
+      scanNote.textContent = "Scanning mutual connections in LinkedIn tab. This popup will auto-refresh when scan completes.";
+      scraped.appendChild(scanNote);
+    }
+    content.appendChild(scraped);
+
+    var section = document.createElement("div"); section.className = "wi-section";
+    function addLabel(text) { var l = document.createElement("div"); l.className = "wi-label"; l.textContent = text; section.appendChild(l); }
+
+    addLabel("Connector's Name (mutual connection)");
+
+    /* Mutuals badge */
+    if (mutuals.length > 0) {
+      var badge = document.createElement("span");
+      badge.className = "wi-badge";
+      var badgeText = mutuals.length + " mutual" + (mutuals.length === 1 ? "" : "s") + " found";
+      if (emailCount > 0) badgeText += " \u00B7 " + emailCount + " email" + (emailCount === 1 ? "" : "s");
+      badge.textContent = badgeText;
+      section.appendChild(badge);
+    }
+
+    /* Autocomplete wrapper */
+    var acWrap = document.createElement("div"); acWrap.className = "wi-ac-wrap";
+    var connInput = document.createElement("input"); connInput.className = "wi-input"; connInput.id = "wi-connector";
+    connInput.placeholder = mutuals.length > 0 ? "Start typing to search mutuals..." : "Alex Johnson";
+    acWrap.appendChild(connInput);
+
+    var acList = document.createElement("div"); acList.className = "wi-ac-list";
+    acWrap.appendChild(acList);
+    section.appendChild(acWrap);
+
+    if (mutuals.length > 0) {
+      var hint = document.createElement("div"); hint.className = "wi-hint";
+      hint.textContent = "Type to filter, then Add multiple strong connectors.";
+      section.appendChild(hint);
+
+      var note = document.createElement("div");
+      note.className = "wi-note";
+      note.textContent = "Add strong connectors, then generate once and open Gmail drafts for all selected in one click.";
+      section.appendChild(note);
+    }
+
+    addLabel("Connector's Email");
+    var emailInput = document.createElement("input"); emailInput.className = "wi-input"; emailInput.id = "wi-connector-email"; emailInput.placeholder = "alex@example.com"; emailInput.type = "email"; section.appendChild(emailInput);
+
+    /* Autocomplete logic */
+    var activeIdx = -1;
+    var filtered = [];
+    var activeConnectorKey = "";
+    var pickerExpanded = false;
+    var pickerList = null;
+    var pickerToggle = null;
+    var selectedWrap = null;
+    var selectedByKey = {};
+    var selectedOrder = [];
+    var genBtn = null;
+
+    function getMutualKey(m) {
+      if (m.publicId) return "id:" + m.publicId;
+      return "name:" + (m.name || "").toLowerCase();
+    }
+
+    function getSelectedMutuals() {
+      var byKey = {};
+      for (var i = 0; i < rankedMutuals.length; i++) {
+        byKey[getMutualKey(rankedMutuals[i])] = rankedMutuals[i];
+      }
+      var items = [];
+      for (var j = 0; j < selectedOrder.length; j++) {
+        var key = selectedOrder[j];
+        if (selectedByKey[key] && byKey[key]) {
+          items.push(byKey[key]);
+        }
+      }
+      return items;
+    }
+
+    function isMutualSelected(m) {
+      return !!selectedByKey[getMutualKey(m)];
+    }
+
+    function getActiveMutual() {
+      if (!activeConnectorKey) return null;
+      for (var i = 0; i < rankedMutuals.length; i++) {
+        if (getMutualKey(rankedMutuals[i]) === activeConnectorKey) return rankedMutuals[i];
+      }
+      return null;
+    }
+
+    function updateGenerateButtonLabel() {
+      if (!genBtn) return;
+      var selectedCount = getSelectedMutuals().length;
+      if (selectedCount > 1) {
+        genBtn.textContent = "\u26A1 Generate Same Email for " + selectedCount + " Connectors";
+      } else {
+        genBtn.textContent = "\u26A1 Generate Intro Emails";
+      }
+    }
+
+    function setActiveMutual(m) {
+      connInput.value = m.name;
+      emailInput.value = m.email || "";
+      activeConnectorKey = getMutualKey(m);
+      acList.style.display = "none";
+      renderPicker();
+      renderSelected();
+    }
+
+    function filterMutuals(val) {
+      var matches = [];
+      for (var i = 0; i < rankedMutuals.length; i++) {
+        if (rankedMutuals[i].name.toLowerCase().indexOf(val) !== -1) { matches.push(rankedMutuals[i]); }
+      }
+      return matches;
+    }
+
+    function ensureActiveInSelection() {
+      if (!activeConnectorKey) return;
+      if (!selectedByKey[activeConnectorKey]) activeConnectorKey = "";
+    }
+
+    function toggleMutualSelected(m) {
+      var key = getMutualKey(m);
+      if (selectedByKey[key]) {
+        delete selectedByKey[key];
+        for (var i = selectedOrder.length - 1; i >= 0; i--) {
+          if (selectedOrder[i] === key) {
+            selectedOrder.splice(i, 1);
+            break;
+          }
+        }
+      } else {
+        selectedByKey[key] = true;
+        selectedOrder.push(key);
+        setActiveMutual(m);
+      }
+      ensureActiveInSelection();
+      renderPicker();
+      renderSelected();
+    }
+
+    function getPickerSource() {
+      var query = connInput.value.trim().toLowerCase();
+      return query ? filterMutuals(query) : rankedMutuals;
+    }
+
+    function updatePickerToggle() {
+      if (!pickerToggle) return;
+      var sourceLength = getPickerSource().length;
+      if (sourceLength <= 8) {
+        pickerToggle.style.display = "none";
+        return;
+      }
+      pickerToggle.style.display = "inline";
+      pickerToggle.textContent = pickerExpanded ? "Show top matches" : "Show all";
+    }
+
+    function renderPicker() {
+      if (!pickerList) return;
+      pickerList.textContent = "";
+      var source = getPickerSource();
+      var items = pickerExpanded ? source : source.slice(0, 8);
+      if (items.length === 0) {
+        var empty = document.createElement("div");
+        empty.className = "wi-picker-empty";
+        empty.textContent = "No mutuals match your search.";
+        pickerList.appendChild(empty);
+        updatePickerToggle();
+        return;
+      }
+      for (var i = 0; i < items.length; i++) {
+        var key = getMutualKey(items[i]);
+        var selected = !!selectedByKey[key];
+        var row = document.createElement("div");
+        row.className = "wi-picker-item" + (selected ? " wi-picker-item-selected" : "") + (activeConnectorKey === key ? " wi-picker-item-active" : "");
+
+        var main = document.createElement("div");
+        main.className = "wi-picker-main";
+        main.style.cursor = "pointer";
+        main.onclick = (function(itemRef) {
+          return function() { setActiveMutual(itemRef); };
+        })(items[i]);
+        var name = document.createElement("div");
+        name.className = "wi-picker-name";
+        name.textContent = items[i].name;
+        var meta = document.createElement("div");
+        meta.className = "wi-picker-meta";
+        meta.textContent = items[i].email ? items[i].email : "(no email shared)";
+        main.appendChild(name);
+        main.appendChild(meta);
+        row.appendChild(main);
+
+        var useBtn = document.createElement("button");
+        useBtn.className = "wi-picker-use";
+        useBtn.textContent = selected ? "Remove" : "Add";
+        useBtn.setAttribute("data-idx", i);
+        useBtn.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          if (idx >= 0 && idx < items.length) {
+            toggleMutualSelected(items[idx]);
+          }
+        };
+        row.appendChild(useBtn);
+        pickerList.appendChild(row);
+      }
+      updatePickerToggle();
+    }
+
+    function renderSelected() {
+      if (!selectedWrap) return;
+      selectedWrap.textContent = "";
+      var selectedItems = getSelectedMutuals();
+      if (selectedItems.length === 0) {
+        var empty = document.createElement("div");
+        empty.className = "wi-picker-empty";
+        empty.textContent = "No connectors selected yet. Click Add on the strongest ones.";
+        selectedWrap.appendChild(empty);
+        updateGenerateButtonLabel();
+        return;
+      }
+
+      for (var i = 0; i < selectedItems.length; i++) {
+        var key = getMutualKey(selectedItems[i]);
+        var row = document.createElement("div");
+        row.className = "wi-selected-item" + (activeConnectorKey === key ? " wi-selected-item-active" : "");
+
+        var main = document.createElement("div");
+        main.className = "wi-picker-main";
+        var name = document.createElement("div");
+        name.className = "wi-picker-name";
+        name.textContent = selectedItems[i].name;
+        var meta = document.createElement("div");
+        meta.className = "wi-picker-meta";
+        meta.textContent = selectedItems[i].email ? selectedItems[i].email : "(no email shared)";
+        main.appendChild(name);
+        main.appendChild(meta);
+        row.appendChild(main);
+
+        var actions = document.createElement("div");
+        actions.className = "wi-selected-actions";
+
+        var use = document.createElement("button");
+        use.className = "wi-mini-btn wi-mini-btn-use";
+        use.textContent = activeConnectorKey === key ? "Active" : "Use";
+        use.setAttribute("data-idx", i);
+        use.onclick = function(e) {
+          e.preventDefault();
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          if (idx >= 0 && idx < selectedItems.length) setActiveMutual(selectedItems[idx]);
+        };
+        actions.appendChild(use);
+
+        var remove = document.createElement("button");
+        remove.className = "wi-mini-btn wi-mini-btn-remove";
+        remove.textContent = "Remove";
+        remove.setAttribute("data-idx", i);
+        remove.onclick = function(e) {
+          e.preventDefault();
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          if (idx >= 0 && idx < selectedItems.length) toggleMutualSelected(selectedItems[idx]);
+        };
+        actions.appendChild(remove);
+        row.appendChild(actions);
+        selectedWrap.appendChild(row);
+      }
+      updateGenerateButtonLabel();
+    }
+
+    if (mutuals.length > 0) {
+      var picker = document.createElement("div");
+      picker.className = "wi-picker";
+      var pickerHead = document.createElement("div");
+      pickerHead.className = "wi-picker-head";
+      var pickerTitle = document.createElement("div");
+      pickerTitle.className = "wi-picker-title";
+      pickerTitle.textContent = "Pick strongest connector";
+      pickerToggle = document.createElement("button");
+      pickerToggle.className = "wi-picker-toggle";
+      pickerToggle.type = "button";
+      pickerToggle.textContent = "Show all";
+      pickerToggle.onclick = function() {
+        pickerExpanded = !pickerExpanded;
+        renderPicker();
+      };
+      pickerHead.appendChild(pickerTitle);
+      pickerHead.appendChild(pickerToggle);
+      picker.appendChild(pickerHead);
+      pickerList = document.createElement("div");
+      pickerList.className = "wi-picker-list";
+      picker.appendChild(pickerList);
+      section.appendChild(picker);
+      renderPicker();
+
+      var selected = document.createElement("div");
+      selected.className = "wi-selected";
+      var selectedHead = document.createElement("div");
+      selectedHead.className = "wi-selected-head";
+      selectedHead.textContent = "Selected connectors";
+      selected.appendChild(selectedHead);
+      selectedWrap = document.createElement("div");
+      selectedWrap.className = "wi-selected-list";
+      selected.appendChild(selectedWrap);
+      section.appendChild(selected);
+      renderSelected();
+    }
+
+    function renderList(items) {
+      acList.textContent = "";
+      filtered = items;
+      activeIdx = -1;
+      if (items.length === 0) { acList.style.display = "none"; return; }
+      for (var i = 0; i < items.length; i++) {
+        var item = document.createElement("div");
+        item.className = "wi-ac-item";
+        var nameSpan = document.createElement("span");
+        nameSpan.textContent = items[i].name;
+        item.appendChild(nameSpan);
+        if (items[i].email) {
+          var emailSpan = document.createElement("span");
+          emailSpan.style.cssText = "font-size:11px;color:#888;margin-left:6px";
+          emailSpan.textContent = items[i].email;
+          item.appendChild(emailSpan);
+        } else {
+          var noEmailSpan = document.createElement("span");
+          noEmailSpan.style.cssText = "font-size:11px;color:#999;margin-left:6px";
+          noEmailSpan.textContent = "(no email shared)";
+          item.appendChild(noEmailSpan);
+        }
+        item.setAttribute("data-idx", i);
+        item.onmousedown = function(e) {
+          e.preventDefault();
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          setActiveMutual(filtered[idx]);
+        };
+        acList.appendChild(item);
+      }
+      acList.style.display = "block";
+    }
+
+    function highlightItem(idx) {
+      var items = acList.querySelectorAll(".wi-ac-item");
+      for (var i = 0; i < items.length; i++) {
+        items[i].className = "wi-ac-item" + (i === idx ? " wi-ac-active" : "");
+      }
+    }
+
+    if (mutuals.length > 0) {
+      connInput.addEventListener("input", function() {
+        var val = connInput.value.trim().toLowerCase();
+        if (!val) { acList.style.display = "none"; }
+        else { renderList(filterMutuals(val)); }
+        renderPicker();
+      });
+
+      connInput.addEventListener("focus", function() {
+        var val = connInput.value.trim().toLowerCase();
+        if (val && mutuals.length > 0) {
+          var matches = filterMutuals(val);
+          if (matches.length > 0) renderList(matches);
+        }
+        renderPicker();
+      });
+
+      connInput.addEventListener("keydown", function(e) {
+        if (acList.style.display === "none" || filtered.length === 0) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % filtered.length;
+          highlightItem(activeIdx);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeIdx = activeIdx <= 0 ? filtered.length - 1 : activeIdx - 1;
+          highlightItem(activeIdx);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (activeIdx >= 0 && activeIdx < filtered.length) {
+            setActiveMutual(filtered[activeIdx]);
+          }
+          acList.style.display = "none";
+        } else if (e.key === "Escape") {
+          acList.style.display = "none";
+        }
+      });
+
+      connInput.addEventListener("blur", function() {
+        setTimeout(function() { acList.style.display = "none"; }, 150);
+      });
+    }
+    addLabel("Goal for This Intro (optional override)");
+    var goalTA = document.createElement("textarea"); goalTA.className = "wi-textarea"; goalTA.id = "wi-goal-override"; goalTA.rows = 2; goalTA.placeholder = user.goal || "Why do you want this intro?"; goalTA.value = user.goal || ""; section.appendChild(goalTA);
+
+    genBtn = document.createElement("button"); genBtn.className = "wi-btn wi-btn-primary"; genBtn.textContent = "\u26A1 Generate Intro Emails"; section.appendChild(genBtn);
+    var editLink = document.createElement("span"); editLink.className = "wi-settings-link"; editLink.textContent = "Edit your profile";
+    editLink.onclick = function() { showSetup(function(u) { showMainScreen(u); }); }; section.appendChild(editLink);
+    content.appendChild(section);
+
+    var resultsDiv = document.createElement("div"); resultsDiv.id = "wi-results"; content.appendChild(resultsDiv);
+    updateGenerateButtonLabel();
+    genBtn.onclick = function() {
+      generateEmails(user, genBtn, resultsDiv, {
+        getSelectedConnectors: getSelectedMutuals,
+        getActiveConnector: getActiveMutual,
+        resetButtonLabel: updateGenerateButtonLabel
+      });
+    };
+  }
+
+  function generateEmails(user, genBtn, resultsDiv, options) {
+    options = options || {};
+    var getSelectedConnectors = options.getSelectedConnectors || function() { return []; };
+    var getActiveConnector = options.getActiveConnector || function() { return null; };
+    var resetButtonLabel = options.resetButtonLabel || function() { genBtn.textContent = "\u26A1 Generate Intro Emails"; };
+
+    var connector = document.getElementById("wi-connector").value.trim();
+    var connectorEmail = document.getElementById("wi-connector-email").value.trim();
+    var goalOverride = document.getElementById("wi-goal-override").value.trim();
+    var selected = getSelectedConnectors();
+    var connectorsToSend = [];
+
+    if (selected.length > 0) {
+      for (var i = 0; i < selected.length; i++) {
+        connectorsToSend.push({ name: selected[i].name, email: selected[i].email || "" });
+      }
+    } else if (connector) {
+      connectorsToSend.push({ name: connector, email: connectorEmail });
+    }
+
+    if (connectorsToSend.length === 0) {
+      alert("Select at least one connector, or enter one manually.");
+      return;
+    }
+
+    var active = getActiveConnector();
+    var templateConnector = active && active.name ? { name: active.name, email: active.email || "" } : connectorsToSend[0];
+    if (!templateConnector || !templateConnector.name) {
+      alert("Choose an active connector first.");
+      return;
+    }
+
+    genBtn.disabled = true; genBtn.textContent = "Generating...";
+    resultsDiv.textContent = "";
+    var statusDiv = document.createElement("div"); statusDiv.className = "wi-status";
+    var spinner = document.createElement("span"); spinner.className = "wi-spinner";
+    var batchText = connectorsToSend.length > 1 ? (" Writing one shared intro for " + connectorsToSend.length + " selected connectors...") : " Writing your intro email...";
+    statusDiv.appendChild(spinner); statusDiv.appendChild(document.createTextNode(batchText));
+    resultsDiv.appendChild(statusDiv);
+
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targetName: target.name, targetTitle: target.title, targetCompany: target.company, targetSummary: target.summary, connectorName: templateConnector.name, userName: user.name, userBio: user.bio, userGoal: goalOverride || user.goal })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) { if (data.error) throw new Error(data.error); showResults(data, templateConnector, connectorsToSend, resultsDiv); })
+    .catch(function(err) {
+      resultsDiv.textContent = "";
+      var errDiv = document.createElement("div"); errDiv.className = "wi-status"; errDiv.style.color = "#d32f2f";
+      errDiv.textContent = "\u274C Error: " + err.message;
+      var errSmall = document.createElement("small"); errSmall.textContent = "Check that your API proxy is deployed and the URL is correct.";
+      errDiv.appendChild(document.createElement("br")); errDiv.appendChild(errSmall); resultsDiv.appendChild(errDiv);
+    })
+    .finally(function() { genBtn.disabled = false; resetButtonLabel(); });
+  }
+
+  function escapeRegExp(s) {
+    return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function firstName(fullName) {
+    var cleaned = String(fullName || "").trim();
+    if (!cleaned) return "";
+    return cleaned.split(/\s+/)[0];
+  }
+
+  function personalizeConnectorBody(baseBody, templateConnectorName, connectorName, targetName) {
+    var text = String(baseBody || "");
+    var templateFull = String(templateConnectorName || "").trim();
+    var connectorFull = String(connectorName || "").trim();
+    var templateFirst = firstName(templateFull);
+    var connectorFirst = firstName(connectorFull);
+
+    if (templateFull && connectorFull && templateFull !== connectorFull) {
+      text = text.replace(new RegExp(escapeRegExp(templateFull), "gi"), connectorFull);
+    }
+    if (templateFirst && connectorFirst && templateFirst.toLowerCase() !== connectorFirst.toLowerCase()) {
+      text = text.replace(new RegExp("\\b" + escapeRegExp(templateFirst) + "\\b", "g"), connectorFirst);
+    }
+
+    if (/^(hi|hey|hello)\s+/i.test(text.trim())) {
+      text = text.replace(/^(Hi|Hey|Hello)\s+[^,\n]+,/i, "Hey " + (connectorFirst || connectorFull || "there") + ",");
+    } else {
+      text = "Hey " + (connectorFirst || connectorFull || "there") + ", hope you're well.\n\n" + text;
+    }
+
+    if (targetName && text.toLowerCase().indexOf(String(targetName).toLowerCase()) === -1) {
+      text += "\n\nCould you introduce me to " + targetName + "?";
+    }
+    return text;
+  }
+
+  function showResults(emails, templateConnector, connectorsToSend, resultsDiv) {
+    var templateBody = personalizeConnectorBody(emails.connectorBody, templateConnector.name, templateConnector.name, target.name || "");
+    var gmailUrl = buildGmailUrl(templateConnector.email || "", emails.connectorSubject, templateBody);
+    resultsDiv.textContent = "";
+
+    function block(label, subject, bodyText, gUrl, copyText) {
+      var b = document.createElement("div"); b.className = "wi-email-block";
+      var l = document.createElement("div"); l.className = "wi-email-label"; l.textContent = label; b.appendChild(l);
+      var s = document.createElement("div"); s.className = "wi-email-subject"; s.textContent = "Subject: " + subject; b.appendChild(s);
+      var d = document.createElement("div"); d.className = "wi-email-body"; d.textContent = bodyText; b.appendChild(d);
+      if (gUrl) { var a = document.createElement("a"); a.className = "wi-btn wi-btn-gmail"; a.href = gUrl; a.target = "_blank"; a.textContent = "Open in Gmail"; b.appendChild(a); }
+      var c = document.createElement("button"); c.className = "wi-btn wi-btn-copy"; c.textContent = "Copy body";
+      c.onclick = function() { navigator.clipboard.writeText(copyText).then(function() { c.textContent = "\u2713 Copied!"; }); };
+      b.appendChild(c); return b;
+    }
+
+    var templateLabel = connectorsToSend.length > 1 ? ("\u{1F4E7} Shared Draft (based on " + templateConnector.name + ")") : ("\u{1F4E7} Email to " + templateConnector.name);
+    resultsDiv.appendChild(block(templateLabel, emails.connectorSubject, templateBody, templateConnector.email ? gmailUrl : null, templateBody));
+
+    if (connectorsToSend.length > 1) {
+      var batch = document.createElement("div"); batch.className = "wi-email-block";
+      var bl = document.createElement("div"); bl.className = "wi-email-label"; bl.textContent = "\u{1F4EC} Send Same Draft to Selected Connectors";
+      batch.appendChild(bl);
+      var withEmail = [];
+
+      for (var i = 0; i < connectorsToSend.length; i++) {
+        var connectorBody = personalizeConnectorBody(emails.connectorBody, templateConnector.name, connectorsToSend[i].name, target.name || "");
+        var row = document.createElement("div");
+        row.className = "wi-target-row";
+
+        var left = document.createElement("div");
+        var nm = document.createElement("div"); nm.className = "wi-picker-name"; nm.textContent = connectorsToSend[i].name;
+        var meta = document.createElement("div"); meta.className = "wi-target-meta"; meta.textContent = connectorsToSend[i].email ? connectorsToSend[i].email : "(no email shared)";
+        left.appendChild(nm);
+        left.appendChild(meta);
+        row.appendChild(left);
+
+        var actions = document.createElement("div");
+        actions.className = "wi-target-actions";
+        if (connectorsToSend[i].email) {
+          var rowUrl = buildGmailUrl(connectorsToSend[i].email, emails.connectorSubject, connectorBody);
+          withEmail.push({ name: connectorsToSend[i].name, url: rowUrl });
+          var open = document.createElement("a");
+          open.className = "wi-btn wi-btn-gmail";
+          open.style.width = "auto";
+          open.style.marginTop = "0";
+          open.style.padding = "6px 10px";
+          open.href = rowUrl;
+          open.target = "_blank";
+          open.textContent = "Open Gmail";
+          actions.appendChild(open);
+        } else {
+          var no = document.createElement("span");
+          no.className = "wi-target-noemail";
+          no.textContent = "No email found";
+          actions.appendChild(no);
+        }
+        row.appendChild(actions);
+        batch.appendChild(row);
+      }
+
+      if (withEmail.length > 1) {
+        var openAll = document.createElement("button");
+        openAll.className = "wi-btn wi-btn-primary wi-batch-open";
+        openAll.textContent = "\u26A1 Open Gmail for All with Email (" + withEmail.length + ")";
+        openAll.onclick = function() {
+          var opened = [];
+          var blocked = 0;
+          for (var j = 0; j < withEmail.length; j++) {
+            var w = window.open("about:blank", "_blank");
+            if (w) { opened.push({ win: w, url: withEmail[j].url }); }
+            else { blocked++; }
+          }
+          for (var k = 0; k < opened.length; k++) {
+            opened[k].win.location.href = opened[k].url;
+          }
+          if (blocked > 0) {
+            alert("Some Gmail windows were blocked by your browser. Allow popups for this site and try again.");
+          }
+        };
+        batch.appendChild(openAll);
+      }
+      resultsDiv.appendChild(batch);
+    }
+
+    resultsDiv.appendChild(block("\u{1F504} Forwardable Intro", emails.forwardableSubject, emails.forwardableBody, null, emails.forwardableBody));
+  }
+
+  var user = getUserProfile();
+  if (!user) { showSetup(function(u) { showMainScreen(u); }); }
+  else { showMainScreen(user); }
+})();
+</script>
+</body>
+</html>

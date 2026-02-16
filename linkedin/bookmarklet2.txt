@@ -1,0 +1,1 @@
+javascript:void(fetch("https://warm-intro-assets.pages.dev/warm-intro.js?v=1771031720705").then(r=>r.text()).then(t=>eval(t)).catch(e=>alert("Error: "+e.message)))

@@ -1,0 +1,204 @@
+{
+  "main": {
+    "id": "655c9e17c7445ea2",
+    "type": "split",
+    "children": [
+      {
+        "id": "57dbc3519af1468d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "70b5e44dfa77706b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "linkedin/docs/pilot-readiness.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "pilot-readiness"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e5036e24e07e6009",
+    "type": "split",
+    "children": [
+      {
+        "id": "771f4337cc7107c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "13963c5699e815fb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "2e0e642ba69f4c75",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "31440afebb08c737",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "284beb93853d2a2f",
+    "type": "split",
+    "children": [
+      {
+        "id": "35dc29e0e3602fcb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "17cb7211d57db15b",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "linkedin/docs/pilot-readiness.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for pilot-readiness"
+            }
+          },
+          {
+            "id": "91aece66464e1c5c",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "linkedin/docs/pilot-readiness.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from pilot-readiness"
+            }
+          },
+          {
+            "id": "fc3f64d90540616e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "9d02c5437d58bb05",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "77dd5004ddf53af0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "linkedin/docs/pilot-readiness.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of pilot-readiness"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "13963c5699e815fb",
+  "lastOpenFiles": [
+    "linkedin/pilot-message.md",
+    "linkedin/test-popup.txt",
+    "linkedin/test-scraper.txt",
+    "linkedin/warm-intro-assets/index.html",
+    "linkedin/docs/bookmarklet-lessons.md",
+    "linkedin/README.md",
+    "linkedin/bookmarklet-oneline.txt",
+    "linkedin/bookmarklet-encoded.txt",
+    "linkedin/bookmarklet-raw.txt",
+    "linkedin/bookmarklet-final.txt",
+    "linkedin/bookmarklet3.txt",
+    "linkedin/bookmarklet2.txt",
+    "linkedin/bookmarklet.txt",
+    "linkedin/docs/pilot-readiness.md",
+    "Welcome.md"
+  ]
+}

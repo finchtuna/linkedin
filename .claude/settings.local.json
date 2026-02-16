@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wrangler deploy:*)",
+      "Bash(wrangler pages deploy:*)",
+      "Bash(wrangler pages project create:*)",
+      "WebFetch(domain:warm-intro-assets.pages.dev)",
+      "Bash(node -e:*)",
+      "Bash(wrangler secret put:*)",
+      "Bash(node:*)",
+      "Bash(npx wrangler pages deploy:*)"
+    ]
+  }
+}

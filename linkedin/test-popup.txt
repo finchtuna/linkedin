@@ -1,0 +1,1 @@
+window.open("https://warm-intro-assets.pages.dev/#%7B%22name%22%3A%22Test%22%2C%22title%22%3A%22Test%20Title%22%2C%22company%22%3A%22TestCo%22%2C%22summary%22%3A%22%22%7D","WarmIntro","width=460,height=700,scrollbars=yes,resizable=yes")
